@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pablo Di Bello Coach | Entrenamiento Inteligente & Alto Rendimiento</title>
+  <meta name="description" content="Planes de entrenamiento personalizados para atletas y principiantes, capacitación para entrenadores y gimnasios. Metodología basada en ciencia y evidencia." />
+  <link rel="icon" type="image/png" href="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=32,h=32,fit=crop,f=png/m7VwqBeBXbFLM5M1/1-mp8veX5VxjSrPNPm.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Spotlight magnético que sigue el cursor -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Orbes ambientales con desenfoque profundo -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb--crimson" data-parallax-y="-180"></div>
+    <div class="orb orb--purple" data-parallax-y="220"></div>
+  </div>
+
+  <!-- Barra de progreso de scroll -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Ticker / Marquee superior -->
+  <div class="top-ticker" role="region" aria-label="Novedades">
+    <div class="top-ticker__track">
+      <span>YA PODÉS DESCARGAR DB-APP — 8 DÍAS DE PRUEBA GRATIS</span>
+      <span class="dot">◆</span>
+      <span>CALCULÁ TU 1RM Y DESCUBRÍ SI SOS NPC O LEVEL GOD</span>
+      <span class="dot">◆</span>
+      <span>ENTRENAMIENTO PERSONALIZADO · TUCUMÁN &amp; ONLINE</span>
+      <span class="dot">◆</span>
+      <span>YA PODÉS DESCARGAR DB-APP — 8 DÍAS DE PRUEBA GRATIS</span>
+      <span class="dot">◆</span>
+      <span>CALCULÁ TU 1RM Y DESCUBRÍ SI SOS NPC O LEVEL GOD</span>
+      <span class="dot">◆</span>
+      <span>ENTRENAMIENTO PERSONALIZADO · TUCUMÁN &amp; ONLINE</span>
+      <span class="dot">◆</span>
+    </div>
+  </div>
+
+  <!-- Header Glassmorphism -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="Pablo Di Bello Coach Inicio">
+        <img
+          src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/m7VwqBeBXbFLM5M1/logo-YZ9VnrPyQyH7l4w1.png"
+          alt="Pablo Di Bello Coach"
+        />
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#filosofia">Filosofía</a>
+        <a href="#db-app">DB-App</a>
+        <a href="#calculadora-rm">Calculadora 1RM</a>
+        <a href="#planes">Planes &amp; Tienda</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-trigger" id="cartTrigger" aria-label="Abrir carrito de planes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO CINEMATOGRÁFICO CON PARALLAX + BLUR AL SCROLLEAR -->
+    <section class="hero" id="hero">
+      <div class="hero__bg-video" id="heroVideoWrap">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="https://images.pexels.com/videos/8478320/boxer-coach-gloves-master-of-sports-8478320.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200"
+        >
+          <source src="https://videos.pexels.com/video-files/8478320/8478320-uhd_3840_2160_25fps.mp4" type="video/mp4" />
+        </video>
+        <div class="hero__overlay"></div>
+      </div>
+
+      <!-- Texto gigante de fondo que se desplaza horizontalmente con el scroll -->
+      <div class="hero__watermark" aria-hidden="true" id="heroWatermark">
+        PABLO DI BELLO · COACH · HIGH PERFORMANCE ·
+      </div>
+
+      <div class="container hero__content" id="heroContent">
+        <div class="hero__eyebrow">
+          <span class="pill-tag">ENTRENAMIENTO INTELIGENTE · TUCUMÁN &amp; ONLINE</span>
+        </div>
+
+        <h1 class="hero__title" data-heavy-drop>
+          PABLO<br />
+          <span class="text-crimson">DIBELLO</span> COACH
+        </h1>
+
+        <p class="hero__subtitle blur-reveal">
+          Entrenamientos a medida, preparación competitiva y capacitación integral para entrenadores e instituciones deportivas. Ciencia, evidencia y disciplina real.
+        </p>
+
+        <div class="hero__ctas blur-reveal">
+          <a href="#planes" class="btn btn--primary">Elegir mi Plan</a>
+          <a href="#calculadora-rm" class="btn btn--glass">Calcular mi 1RM</a>
+        </div>
+
+        <div class="hero__bento-strip blur-reveal">
+          <div class="glass-stat">
+            <span class="metric-value">100%</span>
+            <span class="metric-label">Planificación a Medida</span>
+          </div>
+          <div class="glass-stat">
+            <span class="metric-value">8 DÍAS</span>
+            <span class="metric-label">Prueba Gratis DB-App</span>
+          </div>
+          <div class="glass-stat">
+            <span class="metric-value">CIENCIA</span>
+            <span class="metric-label">&amp; Evidencia Aplicada</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <span>SCROLL</span>
+        <div class="scroll-indicator__line"></div>
+      </div>
+    </section>
+
+    <!-- BANDA CINÉTICA DE VELOCIDAD AL SCROLLEAR -->
+    <div class="kinetic-band" aria-hidden="true">
+      <div class="kinetic-band__track" id="kineticTrack">
+        <span>FUERZA</span> <i>/</i>
+        <span class="outline">HIPERTROFIA</span> <i>/</i>
+        <span>COMPETICIÓN</span> <i>/</i>
+        <span class="outline">BIOMECÁNICA</span> <i>/</i>
+        <span>LEVEL GOD</span> <i>/</i>
+        <span class="outline">CIENCIA</span> <i>/</i>
+        <span>FUERZA</span> <i>/</i>
+        <span class="outline">HIPERTROFIA</span> <i>/</i>
+        <span>COMPETICIÓN</span> <i>/</i>
+      </div>
+    </div>
+
+    <!-- SECCIÓN FILOSOFÍA EDITORIAL CON PARALLAX FUERTE + DESENFOQUE DE PROFUNDIDAD -->
+    <section class="section philosophy" id="filosofia">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker blur-reveal">01 · METODOLOGÍA &amp; VISIÓN</span>
+          <h2 class="section-title" data-heavy-drop>
+            NUESTRA <span class="text-crimson">FILOSOFÍA</span><br />DE ENTRENAMIENTO
+          </h2>
+        </div>
+
+        <div class="philosophy-grid">
+          <div class="philosophy-copy">
+            <article class="pillar-card glass-card blur-reveal">
+              <span class="pillar-num">01</span>
+              <div>
+                <h3>FORTALEZA REAL</h3>
+                <p>Diseñamos un enfoque único que inspira fuerza y confianza, ayudando a nuestros alumnos a alcanzar sus metas con profesionalismo y control de cargas.</p>
+              </div>
+            </article>
+
+            <article class="pillar-card glass-card blur-reveal">
+              <span class="pillar-num">02</span>
+              <div>
+                <h3>CONFIANZA &amp; CRITERIO</h3>
+                <p>Creo en el potencial de cada persona. El objetivo es motivar y guiar a los alumnos hacia el éxito con un enfoque personalizado y eficiente.</p>
+              </div>
+            </article>
+
+            <article class="pillar-card glass-card blur-reveal">
+              <span class="pillar-num">03</span>
+              <div>
+                <h3>ÉXITO MEDIBLE</h3>
+                <p>Combinamos técnicas probadas para maximizar tus resultados, controlar el volumen semanal y sostener tu motivación bloque tras bloque.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="philosophy-visuals">
+            <figure class="photo-frame photo-frame--tall" data-parallax-y="-90" data-parallax-rotate="-2">
+              <img
+                src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=1078,fit=crop/m7VwqBeBXbFLM5M1/5-3-AwvMMnKGvvTGPnBa.png"
+                alt="Pablo Di Bello Coach entrenamiento personalizado"
+                loading="lazy"
+              />
+              <figcaption class="photo-tag">COACHING 1 A 1</figcaption>
+            </figure>
+
+            <figure class="photo-frame photo-frame--inset" data-parallax-y="110" data-parallax-rotate="2.5">
+              <img
+                src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=1005,fit=crop/m7VwqBeBXbFLM5M1/2-5-A85wwPLDGySv4OlO.png"
+                alt="Preparación física y competición"
+                loading="lazy"
+              />
+              <figcaption class="photo-tag">ALTO RENDIMIENTO</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DB-APP CON TARJETA 3D PERSPECTIVE AL SCROLLEAR -->
+    <section class="section dbapp-section" id="db-app">
+      <div class="container dbapp-grid">
+        <div class="dbapp-media" id="dbappCard3D">
+          <figure class="photo-frame photo-frame--wide glass-card">
+            <img
+              src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=583,fit=crop/m7VwqBeBXbFLM5M1/7-Y4LVVrWO7qHo050Q.png"
+              alt="DB-App plataforma de entrenamiento"
+              loading="lazy"
+            />
+            <div class="dbapp-badge-float" data-parallax-y="-45">
+              <strong>8 DÍAS GRATIS</strong>
+              <span>PERFIL COACH O ALUMNO</span>
+            </div>
+          </figure>
+        </div>
+
+        <div class="dbapp-content">
+          <span class="section-kicker blur-reveal">02 · PLATAFORMA DIGITAL</span>
+          <h2 class="section-title" data-heavy-drop>
+            ¿QUERÉS PROBAR <span class="text-crimson">DB-APP</span>?
+          </h2>
+          <p class="lead-text blur-reveal">
+            Tenés <strong>8 días para probar</strong> con perfil Coach o Alumno. Seguí tus cargas, medí tu progreso real y descubrí si tenés que farmear power porque sos un NPC o si ya sos <strong>Level God</strong>.
+          </p>
+
+          <div class="dbapp-actions blur-reveal">
+            <a href="https://dbapp.online/" target="_blank" rel="noopener" class="btn btn--primary">
+              Probar DB-App Gratis
+            </a>
+            <a href="https://deluxe-tanuki-5fdfbb.netlify.app/" target="_blank" rel="noopener" class="btn btn--glass">
+              Test: Medí tu Power
+            </a>
+            <a href="https://drive.google.com/file/d/1hBLOVdsy_C6OTuxQA8bYT1rS_Hs1jPPN/view?usp=drive_link" target="_blank" rel="noopener" class="btn btn--ghost">
+              Manual PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERRAMIENTA 1: CALCULADORA DE 1RM & POWER LEVEL CON MEDIDOR VISUAL -->
+    <section class="section tool-rm" id="calculadora-rm">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="section-kicker blur-reveal">03 · HERRAMIENTA INTERACTIVA</span>
+          <h2 class="section-title" data-heavy-drop>
+            CALCULADORA <span class="text-crimson">1RM</span> &amp; POWER LEVEL
+          </h2>
+          <p class="section-subtitle blur-reveal">
+            Calculá tu repetición máxima teórica, tus zonas exactas de carga y descubrí tu rango en DB-App.
+          </p>
+        </div>
+
+        <div class="rm-layout">
+          <form class="rm-form glass-card blur-reveal" id="rmForm">
+            <div class="form-group">
+              <label for="rmExercise">Ejercicio Principal</label>
+              <select id="rmExercise">
+                <option value="squat">Sentadilla (Squat)</option>
+                <option value="bench">Press de Banca (Bench Press)</option>
+                <option value="deadlift">Peso Muerto (Deadlift)</option>
+                <option value="ohp">Press Militar (OHP)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="rmWeight">Peso levantado (kg)</label>
+                <input type="number" id="rmWeight" min="10" max="500" step="0.5" value="100" required />
+              </div>
+
+              <div class="form-group">
+                <label for="rmReps">Repeticiones (1 - 15)</label>
+                <input type="number" id="rmReps" min="1" max="15" value="5" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rmBodyweight">Tu peso corporal (kg) <span class="muted">(ratio de fuerza)</span></label>
+              <input type="number" id="rmBodyweight" min="35" max="200" step="0.5" value="78" />
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full">Calcular 1RM &amp; Rango</button>
+          </form>
+
+          <div class="rm-result glass-card blur-reveal" id="rmResult">
+            <div class="rm-result__top">
+              <div>
+                <span class="rm-label">1RM ESTIMADO</span>
+                <div class="rm-value" id="rmMaxDisplay">115.0 <small>KG</small></div>
+              </div>
+              <div class="rm-rank-box">
+                <span class="rm-label">CATEGORÍA DB-APP</span>
+                <div class="rm-rank-badge" id="rmRankBadge">ELITE</div>
+                <span class="rm-ratio" id="rmRatioDisplay">Ratio: 1.47x BW</span>
+              </div>
+            </div>
+
+            <!-- Comparativa: Ser Humano Normal vs Atleta de Élite -->
+            <div class="rm-compare" id="rmCompare">
+              <div class="rm-compare__header">
+                <span class="rm-label">COMPARATIVA DE FUERZA REAL</span>
+                <span class="rm-compare__summary" id="rmCompareSummary">+84% vs humano normal · 70% de un élite</span>
+              </div>
+
+              <div class="compare-track">
+                <div class="compare-fill" id="rmCompareFill" style="width: 68%"></div>
+                <div class="compare-pin" id="rmComparePin" style="left: 68%" title="Tu nivel actual"></div>
+              </div>
+
+              <div class="compare-labels">
+                <div>
+                  <small>Humano Normal</small>
+                  <strong id="rmNormalRef">62.4 kg</strong>
+                </div>
+                <div class="compare-labels__center">
+                  <small>Tu Marca</small>
+                  <strong id="rmUserRef" class="text-crimson">115.0 kg</strong>
+                </div>
+                <div class="compare-labels__right">
+                  <small>Atleta Élite</small>
+                  <strong id="rmEliteRef">163.8 kg</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="rm-zones" id="rmZones">
+              <div class="zone-row">
+                <div class="zone-info">
+                  <span>90% · Fuerza Máxima (1-3 reps)</span>
+                  <strong id="zone90">103.5 kg</strong>
+                </div>
+                <div class="zone-bar"><div class="zone-fill" style="width: 90%"></div></div>
+              </div>
+              <div class="zone-row">
+                <div class="zone-info">
+                  <span>80% · Hipertrofia Pesada (6-8 reps)</span>
+                  <strong id="zone80">92.0 kg</strong>
+                </div>
+                <div class="zone-bar"><div class="zone-fill" style="width: 80%"></div></div>
+              </div>
+              <div class="zone-row">
+                <div class="zone-info">
+                  <span>70% · Hipertrofia / Volumen (10-12 reps)</span>
+                  <strong id="zone70">80.5 kg</strong>
+                </div>
+                <div class="zone-bar"><div class="zone-fill" style="width: 70%"></div></div>
+              </div>
+              <div class="zone-row">
+                <div class="zone-info">
+                  <span>60% · Técnica / Velocidad (12-15 reps)</span>
+                  <strong id="zone60">69.0 kg</strong>
+                </div>
+                <div class="zone-bar"><div class="zone-fill" style="width: 60%"></div></div>
+              </div>
+            </div>
+
+            <div class="rm-footer-cta">
+              <p id="rmAdvice">Excelente base de fuerza. Optimizá tu periodización con una planificación a medida.</p>
+              <a href="#planes" class="btn btn--glass btn--sm">Ver plan recomendado</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERRAMIENTA 2: SELECTOR INTELIGENTE DE PLAN & COMPRA DIRECTA -->
+    <section class="section plans-section" id="planes">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="section-kicker blur-reveal">04 · SELECTOR INTELIGENTE &amp; TIENDA</span>
+          <h2 class="section-title" data-heavy-drop>
+            ELEGÍ TU <span class="text-crimson">PLAN</span> Y COMPRÁ DIRECTO
+          </h2>
+          <p class="section-subtitle blur-reveal">
+            Usá el recomendador rápido o filtrá por categoría para comprar directo en la tienda o armar tu combo por WhatsApp.
+          </p>
+        </div>
+
+        <!-- Mini Recomendador Rápido en 2 clics -->
+        <div class="plan-advisor glass-card blur-reveal">
+          <div class="plan-advisor__controls">
+            <div>
+              <span class="advisor-label">TU OBJETIVO PRINCIPAL</span>
+              <div class="advisor-pills" id="advisorGoal">
+                <button type="button" class="adv-btn is-active" data-goal="hipertrofia">Ganar Músculo</button>
+                <button type="button" class="adv-btn" data-goal="competir">Competir</button>
+                <button type="button" class="adv-btn" data-goal="deporte">Rendimiento</button>
+                <button type="button" class="adv-btn" data-goal="coach">Soy Entrenador</button>
+              </div>
+            </div>
+          </div>
+          <div class="plan-advisor__result" id="advisorResult">
+            <!-- Recomendación dinámica -->
+          </div>
+        </div>
+
+        <!-- Filtros del catálogo completo -->
+        <div class="plan-filters" id="planFilters" role="tablist" aria-label="Filtrar planes por objetivo">
+          <button class="filter-chip is-active" data-filter="all">Todos (10)</button>
+          <button class="filter-chip" data-filter="coaching">Coaching &amp; Competencia</button>
+          <button class="filter-chip" data-filter="guias">Guías Descargables</button>
+          <button class="filter-chip" data-filter="nutricion">Nutrición</button>
+          <button class="filter-chip" data-filter="profesionales">Entrenadores &amp; Gyms</button>
+        </div>
+
+        <div class="plans-grid" id="plansGrid"></div>
+      </div>
+    </section>
+
+    <!-- BANNER FINAL CTA -->
+    <section class="section cta-banner" id="contacto">
+      <div class="container cta-banner__inner">
+        <span class="section-kicker blur-reveal">05 · ¿LISTO PARA EMPEZAR?</span>
+        <h2 class="cta-banner__title" data-heavy-drop>
+          LLEVÁ TU <span class="text-crimson">ENTRENAMIENTO</span><br />AL SIGUIENTE NIVEL
+        </h2>
+        <p class="blur-reveal">
+          Escribinos por WhatsApp o seguinos en redes para asesoramiento personalizado, planes online y capacitaciones.
+        </p>
+        <div class="cta-banner__buttons blur-reveal">
+          <a
+            href="https://wa.me/543812068792?text=Hola%20Pablo!%20Vi%20la%20nueva%20web%20y%20quiero%20consultar%20por%20un%20plan."
+            target="_blank"
+            rel="noopener"
+            class="btn btn--primary"
+          >
+            Consultar por WhatsApp
+          </a>
+          <a href="mailto:pablodibellocoach@pablodibellocoach.com" class="btn btn--glass">
+            Enviar Email
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img
+          src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/m7VwqBeBXbFLM5M1/logo-YZ9VnrPyQyH7l4w1.png"
+          alt="Pablo Di Bello Coach"
+          class="footer-logo"
+        />
+        <p>Entrenamientos a medida, preparación competitiva y capacitación integral para entrenadores e instituciones deportivas.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navegación</h4>
+        <a href="#filosofia">Filosofía</a>
+        <a href="#db-app">DB-App</a>
+        <a href="#calculadora-rm">Calculadora 1RM</a>
+        <a href="#planes">Planes &amp; Guías</a>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <a href="tel:+543812068792">+54 381 206 8792</a>
+        <a href="mailto:pablodibellocoach@pablodibellocoach.com">pablodibellocoach@pablodibellocoach.com</a>
+        <div class="social-row">
+          <a href="https://www.instagram.com/pablodibellocoach?utm_source=qr&igsh=MWVjaGhpa3Aza3lwMg==" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.youtube.com/@PabloDibelloEntrenador/videos" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Pablo Di Bello Coach. Todos los derechos reservados.</span>
+      <span>Demo Rediseño Moderno · Parallax, Blur &amp; Kinetic Type</span>
+    </div>
+  </footer>
+
+  <!-- DRAWER CARRITO / COMPRA DIRECTA -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-drawer__backdrop" id="cartBackdrop"></div>
+    <div class="cart-drawer__panel">
+      <div class="cart-drawer__header">
+        <h3>TU SELECCIÓN DE PLANES</h3>
+        <button class="cart-close" id="cartClose" aria-label="Cerrar carrito">&times;</button>
+      </div>
+      <div class="cart-drawer__body" id="cartItems">
+        <p class="cart-empty">Todavía no agregaste ningún plan o guía.</p>
+      </div>
+      <div class="cart-drawer__footer">
+        <button class="btn btn--primary btn--full" id="checkoutWhatsappBtn" disabled>
+          Finalizar Compra por WhatsApp
+        </button>
+        <a href="https://pablodibellocoach.com/page" target="_blank" rel="noopener" class="btn btn--glass btn--full">
+          Ir a Tienda Oficial
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Botón flotante WhatsApp -->
+  <a
+    href="https://wa.me/543812068792?text=Hola%20Pablo!%20Quiero%20info%20sobre%20los%20planes."
+    target="_blank"
+    rel="noopener"
+    class="wa-float"
+    aria-label="Contactar por WhatsApp"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.094s.766-2.188 1.047-2.5c.266-.297.594-.375.797-.375h.578c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.484.125.672-.078.188-.219.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+    </svg>
+  </a>
+
+  <!-- Librerías externas via CDN: GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
