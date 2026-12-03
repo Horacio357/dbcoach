@@ -9,6 +9,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://assets.zyrosite.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.zyrosite.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
@@ -85,16 +88,14 @@
   <main>
     <!-- HERO CINEMATOGRÁFICO CON PARALLAX + BLUR AL SCROLLEAR -->
     <section class="hero" id="hero">
-      <div class="hero__bg-video" id="heroVideoWrap">
-        <video
-          autoplay
-          muted
-          loop
-          playsinline
-          poster="https://images.pexels.com/videos/8478320/boxer-coach-gloves-master-of-sports-8478320.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200"
-        >
-          <source src="https://videos.pexels.com/video-files/8478320/8478320-uhd_3840_2160_25fps.mp4" type="video/mp4" />
-        </video>
+      <div class="hero__bg-video" id="heroVideoWrap" data-video-src="https://videos.pexels.com/video-files/8478320/8478320-uhd_3840_2160_25fps.mp4">
+        <img
+          class="hero__poster"
+          src="https://images.pexels.com/videos/8478320/boxer-coach-gloves-master-of-sports-8478320.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=720&w=1280"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+        />
         <div class="hero__overlay"></div>
       </div>
 
@@ -530,9 +531,9 @@
   </a>
 
   <!-- Librerías externas via CDN: GSAP + ScrollTrigger + Lenis -->
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="app.js"></script>
 </body>
 </html>

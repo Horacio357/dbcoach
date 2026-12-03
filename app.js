@@ -103,9 +103,30 @@ const ADVISOR_MAP = {
 let cart = [];
 
 /* =========================================================
-   1. CURSOR SPOTLIGHT + LENIS + GSAP SCROLLTRIGGER
+   1. VIDEO HERO (SOLO DESKTOP) + CURSOR + LENIS + SCROLLTRIGGER
    ========================================================= */
+function initHeroVideo() {
+  const wrap = document.getElementById('heroVideoWrap');
+  const src = wrap?.dataset.videoSrc;
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  if (!wrap || !src || window.innerWidth < 768 || saveData) return;
+
+  const video = document.createElement('video');
+  video.autoplay = true;
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+
+  const source = document.createElement('source');
+  source.src = src;
+  source.type = 'video/mp4';
+  video.appendChild(source);
+  wrap.insertBefore(video, wrap.querySelector('.hero__overlay'));
+}
+
 function initCursorGlow() {
+  if (window.matchMedia('(hover: none)').matches) return;
   const glow = document.getElementById('cursorGlow');
   if (!glow || typeof gsap === 'undefined') return;
 
@@ -115,15 +136,18 @@ function initCursorGlow() {
   window.addEventListener('pointermove', (e) => {
     xTo(e.clientX);
     yTo(e.clientY);
-  });
+  }, { passive: true });
 }
 
 function initScrollAndMotion() {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
 
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
-  if (typeof Lenis !== 'undefined') {
+  const isMobile = window.innerWidth < 768;
+
+  if (!isMobile && typeof Lenis !== 'undefined') {
     const lenis = new Lenis({
       duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -147,6 +171,21 @@ function initScrollAndMotion() {
         }
       });
     });
+  } else {
+    // En celulares usamos scroll táctil nativo (60-120fps) y anclas nativas
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const targetId = anchor.getAttribute('href');
+        if (targetId && targetId.length > 1) {
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('mainNav')?.classList.remove('is-open');
+          }
+        }
+      });
+    });
   }
 
   // Barra de progreso
@@ -161,10 +200,9 @@ function initScrollAndMotion() {
     }
   });
 
-  // Hero: desenfoque progresivo + zoom del video + watermark horizontal al scrollear
-  gsap.to('#heroVideoWrap', {
-    scale: 1.18,
-    filter: 'blur(16px)',
+  // Hero: zoom y fade GPU (en desktop también aplica blur)
+  const heroExit = {
+    scale: isMobile ? 1.08 : 1.18,
     opacity: 0.25,
     ease: 'none',
     scrollTrigger: {
@@ -173,7 +211,9 @@ function initScrollAndMotion() {
       end: 'bottom top',
       scrub: 0.6
     }
-  });
+  };
+  if (!isMobile) heroExit.filter = 'blur(16px)';
+  gsap.to('#heroVideoWrap', heroExit);
 
   gsap.to('#heroWatermark', {
     xPercent: -28,
@@ -199,10 +239,9 @@ function initScrollAndMotion() {
   });
 
   // Parallax fuerte con rotación en fotos y orbes (escalado en móviles)
-  const isMobile = window.innerWidth < 768;
   document.querySelectorAll('[data-parallax-y]').forEach((el) => {
     const rawY = parseFloat(el.dataset.parallaxY || '0');
-    const yVal = isMobile ? rawY * 0.42 : rawY;
+    const yVal = isMobile ? rawY * 0.35 : rawY;
     const rotVal = isMobile ? 0 : parseFloat(el.dataset.parallaxRotate || '0');
     gsap.fromTo(
       el,
@@ -222,76 +261,82 @@ function initScrollAndMotion() {
   });
 
   // Transición 3D de perspectiva en DB-App
-  gsap.fromTo(
-    '#dbappCard3D',
-    { rotateY: -18, rotateX: 10, scale: 0.9, filter: 'blur(8px)' },
-    {
-      rotateY: 0,
-      rotateX: 0,
-      scale: 1,
-      filter: 'blur(0px)',
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: '#db-app',
-        start: 'top 85%',
-        end: 'center center',
-        scrub: 0.8
-      }
+  const dbFrom = { rotateY: isMobile ? -8 : -18, rotateX: isMobile ? 4 : 10, scale: 0.92 };
+  const dbTo = {
+    rotateY: 0,
+    rotateX: 0,
+    scale: 1,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '#db-app',
+      start: 'top 85%',
+      end: 'center center',
+      scrub: 0.8
     }
-  );
+  };
+  if (!isMobile) {
+    dbFrom.filter = 'blur(8px)';
+    dbTo.filter = 'blur(0px)';
+  }
+  gsap.fromTo('#dbappCard3D', dbFrom, dbTo);
 
-  // Revelado con desenfoque de foco (.blur-reveal)
+  // Revelado de textos y tarjetas (en móviles sin filter:blur para 60fps)
   gsap.utils.toArray('.blur-reveal').forEach((el) => {
-    gsap.fromTo(
-      el,
-      { y: 36, opacity: 0, filter: 'blur(12px)' },
-      {
-        y: 0,
-        opacity: 1,
-        filter: 'blur(0px)',
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 86%',
-          toggleActions: 'play none none reverse'
-        }
+    const from = { y: isMobile ? 24 : 36, opacity: 0 };
+    const to = {
+      y: 0,
+      opacity: 1,
+      duration: isMobile ? 0.65 : 0.9,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 88%',
+        toggleActions: isMobile ? 'play none none none' : 'play none none reverse',
+        once: isMobile
       }
-    );
+    };
+    if (!isMobile) {
+      from.filter = 'blur(12px)';
+      to.filter = 'blur(0px)';
+    }
+    gsap.fromTo(el, from, to);
   });
 
-  // Fotos: máscara + desenfoque de profundidad + zoom interno
+  // Fotos: máscara + zoom interno (sin blur en móviles)
   document.querySelectorAll('.photo-frame').forEach((frame) => {
     const img = frame.querySelector('img');
-    gsap.fromTo(
-      frame,
-      { clipPath: 'inset(18% 0% 18% 0%)', filter: 'blur(12px)', opacity: 0.35 },
-      {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        filter: 'blur(0px)',
-        opacity: 1,
-        duration: 1.05,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: frame,
-          start: 'top 84%',
-          toggleActions: 'play none none reverse'
-        }
+    const fromFrame = { clipPath: 'inset(18% 0% 18% 0%)', opacity: 0.35 };
+    const toFrame = {
+      clipPath: 'inset(0% 0% 0% 0%)',
+      opacity: 1,
+      duration: isMobile ? 0.8 : 1.05,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: frame,
+        start: 'top 86%',
+        toggleActions: isMobile ? 'play none none none' : 'play none none reverse',
+        once: isMobile
       }
-    );
+    };
+    if (!isMobile) {
+      fromFrame.filter = 'blur(12px)';
+      toFrame.filter = 'blur(0px)';
+    }
+    gsap.fromTo(frame, fromFrame, toFrame);
 
     if (img) {
       gsap.fromTo(
         img,
-        { scale: 1.24 },
+        { scale: isMobile ? 1.14 : 1.24 },
         {
           scale: 1.0,
-          duration: 1.25,
+          duration: isMobile ? 0.9 : 1.25,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: frame,
-            start: 'top 84%',
-            toggleActions: 'play none none reverse'
+            start: 'top 86%',
+            toggleActions: isMobile ? 'play none none none' : 'play none none reverse',
+            once: isMobile
           }
         }
       );
@@ -363,10 +408,9 @@ function initHeavyDropText() {
 
     const isMobile = window.innerWidth < 768;
     const fromVars = {
-      y: isMobile ? -95 : -170,
-      rotationX: 62,
-      scaleY: 1.42,
-      filter: isMobile ? 'blur(8px)' : 'blur(14px)',
+      y: isMobile ? -90 : -170,
+      rotationX: isMobile ? 40 : 62,
+      scaleY: isMobile ? 1.25 : 1.42,
       opacity: 0
     };
 
@@ -374,22 +418,27 @@ function initHeavyDropText() {
       y: 0,
       rotationX: 0,
       scaleY: 1,
-      filter: 'blur(0px)',
       opacity: 1,
-      duration: 0.95,
-      stagger: 0.03,
+      duration: isMobile ? 0.72 : 0.95,
+      stagger: isMobile ? 0.02 : 0.03,
       ease: 'back.out(1.45)'
     };
 
+    if (!isMobile) {
+      fromVars.filter = 'blur(14px)';
+      toVars.filter = 'blur(0px)';
+    }
+
     if (isHero) {
-      gsap.fromTo(chars, fromVars, { ...toVars, delay: 0.15 });
+      gsap.fromTo(chars, fromVars, { ...toVars, delay: 0.1 });
     } else {
       gsap.fromTo(chars, fromVars, {
         ...toVars,
         scrollTrigger: {
           trigger: heading,
-          start: 'top 82%',
-          toggleActions: 'play none none reverse'
+          start: 'top 84%',
+          toggleActions: isMobile ? 'play none none none' : 'play none none reverse',
+          once: isMobile
         }
       });
     }
@@ -695,6 +744,7 @@ function initCartDrawer() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initHeroVideo();
   initCursorGlow();
   renderPlans('all');
   initPlanAdvisor();
